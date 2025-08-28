@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+    <title>Accessible CSS‑only Multi‑Layer Dropdown</title>
+    <link rel="stylesheet"
+          href="styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand"
+           href="#">Brand</a>
+        <nav aria-label="Primary">
+            <ul class="menu"
+                role="list">
+                <li><a href="#">Home</a></li>
+
+                <li>
+                    <details>
+                        <summary>Products</summary>
+                        <ul class="submenu"
+                            role="list">
+                            <li><a href="#">New arrivals</a></li>
+
+                            <li>
+                                <details>
+                                    <summary>Categories</summary>
+                                    <ul class="submenu"
+                                        role="list">
+                                        <li><a href="#">Shoes</a></li>
+                                        <li><a href="#">Apparel</a></li>
+
+                                        <li>
+                                            <details>
+                                                <summary>Accessories</summary>
+                                                <ul class="submenu"
+                                                    role="list">
+                                                    <li><a href="#">Bags</a></li>
+                                                    <li><a href="#">Hats</a></li>
+                                                    <li><a href="#">Socks</a></li>
+                                                </ul>
+                                            </details>
+                                        </li>
+
+                                    </ul>
+                                </details>
+                            </li>
+
+                            <li><a href="#">Sale</a></li>
+                        </ul>
+                    </details>
+                </li>
+
+                <li>
+                    <details>
+                        <summary>Company</summary>
+                        <ul class="submenu"
+                            role="list">
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                        </ul>
+                    </details>
+                </li>
+
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content"
+          id="content">
+        <h1>CSS‑only Accessible Dropdown</h1>
+        <p>
+            This example uses semantic HTML—<code>&lt;nav&gt;</code>, lists, and nested
+            <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>—to provide
+            native, keyboard‑accessible multi‑level menus without JavaScript.
+        </p>
+        <p>
+            • Open/close with keyboard (Enter/Space) on <code>&lt;summary&gt;</code>.<br />
+            • Tabbing moves through links in order. <br />
+            • Works on touch, mouse, and keyboard.
+        </p>
+    </main>
+
+    <footer class="site-footer">
+        <small>&copy; 2025 We Dev Digital Ltd. --- You are welcome to use it!</small>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,124 @@
+/* Accessible, DRY, CSS‑only multi‑layer dropdown
+   - Uses semantic <details>/<summary> for native toggling & keyboard support
+   - No JS. No external libs. Valid HTML & CSS per W3C.
+   - Minimal, reusable selectors with CSS custom properties.
+*/
+
+:root {
+  --bg: #0b1020;
+  --surface: #131a2e;
+  --hover: #1b2544;
+  --text: #e6e9f2;
+  --muted: #a7b0c3;
+  --accent: #7aa2ff;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(0,0,0,.25);
+  --padY: .7rem;
+  --padX: 1rem;
+  --gap: .25rem;
+  --z-menu: 1000;
+  color-scheme: dark light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+
+/* Layout wrapper */
+.site-header, .site-footer {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .75rem 1rem; background: var(--surface); position: sticky; top: 0; z-index: var(--z-menu);
+}
+.site-footer { position: static; margin-top: 10vh; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+.content { padding: 2rem 1rem; max-width: 70ch; margin-inline: auto; }
+
+/* Brand */
+.brand { font-weight: 700; text-decoration: none; color: var(--text); padding: .25rem .5rem; border-radius: calc(var(--radius) / 2); }
+.brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Base list reset */
+.menu, .submenu { list-style: none; margin: 0; padding: 0; }
+
+/* Top-level menu */
+.menu {
+  display: flex; align-items: stretch; gap: var(--gap);
+}
+
+.menu > li { position: relative; }
+
+/* Shared clickable styles for both links and summaries */
+.menu :where(a, summary) {
+  display: flex; align-items: center; gap: .5ch;
+  padding: var(--padY) var(--padX);
+  text-decoration: none;
+  color: var(--text);
+  white-space: nowrap;
+  border-radius: var(--radius);
+  cursor: pointer;
+  user-select: none;
+}
+
+.menu :where(a, summary):hover { background: var(--hover); }
+.menu :where(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Hide default marker for summary while keeping semantics */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+
+/* Simple disclosure indicator */
+summary::after {
+  content: "▾";
+  margin-left: .25ch;
+  transform: translateY(-.05em);
+  transition: transform .2s ease;
+  font-size: .9em;
+  opacity: .8;
+}
+details[open] > summary::after { transform: rotate(-180deg); }
+
+/* Submenus are absolutely positioned dropdown panels */
+.submenu {
+  display: none;
+  position: absolute; inset: auto auto auto 0; /* left aligned by default */
+  top: calc(100% + var(--gap));
+  min-width: 15rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: .25rem;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  z-index: var(--z-menu);
+}
+
+/* Open state via native <details> */
+details[open] > .submenu { display: block; }
+
+/* Submenu items */
+.submenu > li { position: relative; }
+.submenu :where(a, summary) { width: 100%; border-radius: calc(var(--radius) - 4px); }
+
+/* Third+ level flyouts: position to the right */
+.submenu details > .submenu {
+  left: 100%;
+  top: -0.25rem;
+}
+
+/* Prevent off-screen overflow on small viewports */
+@media (max-width: 720px) {
+  .site-header { flex-wrap: wrap; }
+  nav { width: 100%; }
+  .menu { flex-wrap: wrap; }
+  /* On small screens, render dropdowns inline (stacked) */
+  .submenu {
+    position: static;
+    display: block;
+    box-shadow: none;
+    border: none;
+    padding-left: .5rem;
+  }
+  .submenu details > .submenu { left: 0; top: 0; }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
